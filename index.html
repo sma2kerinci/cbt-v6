@@ -916,161 +916,21 @@
       .match-board-wrap { grid-template-columns: 1fr 44px 1fr; }
     }
     @media (max-width: 768px) {
-      /* --- Topbar Guru & Siswa (Umum) --- */
-      .topbar {
-        padding: 10px 14px !important;
-        flex-wrap: wrap !important;
-        row-gap: 8px;
-        column-gap: 8px;
-        align-items: center;
-      }
-      .topbar-left {
-        flex: 1 1 100%;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .menu-toggle {
-        flex-shrink: 0;
-        padding: 4px 6px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      #topbarSchoolTitle {
-        font-size: 13.5px !important;
-        flex: 1 1 auto;
-        min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .topbar-user {
-        flex: 1 1 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: nowrap;
-        gap: 8px;
-        padding-top: 8px;
-        border-top: 1px solid var(--border);
-      }
-      .user-badge {
-        font-size: 11.5px !important;
-        padding: 5px 10px !important;
-        flex: 1 1 auto;
-        min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .topbar-user .btn {
-        flex-shrink: 0;
-        white-space: nowrap;
-        padding: 5px 10px !important;
-      }
-
-      /* --- Topbar Portal Siswa --- */
-      #studentDashboardView .topbar > div:first-child {
-        flex: 1 1 100%;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      #studentDashboardView .topbar > div:first-child > div {
-        min-width: 0;
-        flex: 1 1 auto;
-      }
-      #studentTopLogo {
-        flex-shrink: 0;
-      }
-      #studentTopSchool {
-        font-size: 14px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      #studentTopSub {
-        font-size: 11px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      #studentDashboardView .topbar > div:last-child {
-        flex: 1 1 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: nowrap;
-        gap: 6px;
-        padding-top: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.18);
-      }
-      #studentProfileBadge {
-        flex: 1 1 auto;
-        min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 11.5px !important;
-        padding: 5px 10px !important;
-      }
-      #studentDashboardView .topbar > div:last-child .btn {
-        flex-shrink: 0;
-        white-space: nowrap;
-        padding: 5px 10px !important;
-      }
-
-      /* --- Header Ruang Ujian Siswa --- */
-      .exam-header {
-        padding: 10px 14px !important;
-        gap: 8px !important;
-      }
-      .exam-header > div:first-child {
-        flex: 1 1 100%;
-        min-width: 0;
-      }
-      #runnerExamTitle {
-        font-size: 14px !important;
-        line-height: 1.3;
-        word-break: break-word;
-      }
-      #runnerStudentIdentity {
-        font-size: 11.5px !important;
-        word-break: break-word;
-      }
-      .exam-header > div:last-child {
-        flex: 1 1 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 6px !important;
-        padding-top: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.18);
-      }
-      .exam-zoom-controls {
-        order: 1;
-        flex-shrink: 0;
-      }
-      .exam-timer-box {
-        order: 2;
-        font-size: 14.5px !important;
-        padding: 5px 12px !important;
-        flex-shrink: 0;
-        margin-left: auto;
-      }
-      #autoSaveIndicator,
-      #cheatWarningBadge {
-        order: 3;
-        flex: 1 1 100%;
-        text-align: center;
-        font-size: 11px !important;
-        padding: 4px 10px !important;
-      }
-
+      .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; row-gap: 8px; column-gap: 8px; }
+      .topbar-left { flex: 1 1 100%; min-width: 0; gap: 10px; }
+      #topbarSchoolTitle { font-size: 14px !important; max-width: calc(100vw - 120px); }
+      .topbar-user { flex: 1 1 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
+      .user-badge { font-size: 11.5px !important; padding: 4px 10px !important; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #studentDashboardView .topbar > div { min-width: 0; max-width: 100%; }
+      #studentDashboardView .topbar > div:first-child { flex: 1 1 100%; }
+      #studentDashboardView .topbar > div:last-child { flex: 1 1 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.18); }
+      #studentProfileBadge { max-width: 68%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px !important; padding: 4px 10px !important; }
+      .exam-header { padding: 10px 14px !important; gap: 8px !important; }
+      .exam-header > div:first-child { flex: 1 1 100%; min-width: 0; }
+      #runnerExamTitle { font-size: 14px !important; line-height: 1.3; word-break: break-word; }
+      #runnerStudentIdentity { font-size: 11.5px !important; word-break: break-word; }
+      .exam-header > div:last-child { flex: 1 1 100%; justify-content: space-between; flex-wrap: wrap; gap: 8px !important; }
+      .exam-timer-box { font-size: 15px !important; padding: 6px 12px !important; }
       .page-header { flex-direction: column; align-items: flex-start !important; gap: 10px; }
       .content-container { padding: 14px !important; }
     }
@@ -2752,7 +2612,7 @@
     }
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI SEBELUM UPLOAD KE GITHUB) ================= */
-    const SUPABASE_CONFIG = {
+   const SUPABASE_CONFIG = {
       url: 'https://ytdzwglfousopmqnjfro.supabase.co',      // Ganti dengan Project URL Supabase Anda
       anonKey: 'sb_publishable_q4zK9EIG0mQTrih50zXzlw_tHsnTHe4',       // Ganti dengan anon public key Supabase Anda
       bucket: 'cbt-assets'
@@ -2799,7 +2659,11 @@
         },
         body: new Blob([uint8Arr], { type: mimeType || 'image/png' })
       });
-      if (!resp.ok) throw new Error('Gagal mengunggah gambar ke Supabase Storage (cbt-assets).');
+      if (!resp.ok) {
+        let detail = '';
+        try { detail = (await resp.text()).substring(0, 160); } catch (e) {}
+        throw new Error('Gagal mengunggah gambar ke Supabase Storage (cbt-assets) [HTTP ' + resp.status + ']' + (detail ? ': ' + detail : '.'));
+      }
       return `${cfg.url}/storage/v1/object/public/${cfg.bucket}/${fname}`;
     }
 
@@ -3073,6 +2937,10 @@
           if (args[1].letterheadBase64) {
             args[1].SCHOOL_LETTERHEAD_IMAGE = await uploadBase64ToSupabase(args[1].letterheadBase64, args[1].letterheadMimeType || 'image/png', 'school_kop_');
             delete args[1].letterheadBase64; delete args[1].letterheadMimeType;
+          }
+          if (args[1].loginBannerBase64) {
+            args[1].LOGIN_BANNER_IMAGE = await uploadBase64ToSupabase(args[1].loginBannerBase64, args[1].loginBannerMimeType || 'image/png', 'login_banner_');
+            delete args[1].loginBannerBase64; delete args[1].loginBannerMimeType;
           }
         }
         if (funcName === 'saveQuestionItem' && args[1]) {
@@ -3437,7 +3305,9 @@
       }
       const lbFileInput = document.getElementById('setLoginBannerFile');
       if (lbFileInput && lbFileInput.files && lbFileInput.files[0]) {
-        payload.LOGIN_BANNER_IMAGE = await uploadImageToSupabaseStorage(lbFileInput.files[0], 'login_banner_');
+        const lbData = await readFileAsBase64(lbFileInput.files[0]);
+        payload.loginBannerBase64 = lbData.base64;
+        payload.loginBannerMimeType = lbData.mimeType;
       }
       const lhFileInput = document.getElementById('setLetterheadFileInput');
       if (lhFileInput && lhFileInput.files && lhFileInput.files[0]) {
@@ -3450,7 +3320,9 @@
       if (res.success) {
         STATE.settings = res.settings;
         applySchoolBranding();
-        fileInput.value = '';
+        if (fileInput) fileInput.value = '';
+        if (lhFileInput) lhFileInput.value = '';
+        if (lbFileInput) lbFileInput.value = '';
         showToast(res.message, 'success');
       } else {
         showToast(res.message, 'error');
@@ -8444,10 +8316,11 @@
         .sort((a, b) => String(a.ExamDate || '').localeCompare(String(b.ExamDate || '')) || String(a.StartTime || '').localeCompare(String(b.StartTime || '')));
       const includeSign = document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true;
       const s = STATE.settings || {};
+      const cleanCity = (typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : String(s.SCHOOL_CITY || '').split('||V51:')[0]).trim();
       const signHtml = includeSign ? `
-        <div style="display:flex; justify-content:flex-end; margin-top:32px; font-size:13px;">
+        <div style="display:flex; justify-content:flex-end; margin-top:32px; font-size:13px; page-break-inside:avoid;">
           <div style="text-align:center; min-width:220px;">
-            <div>${escapeHtml(s.SCHOOL_CITY || '')}${s.SCHOOL_CITY ? ', ' : ''}${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}</div>
+            <div>${escapeHtml(cleanCity)}${cleanCity ? ', ' : ''}${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}</div>
             <div>Kepala Sekolah,</div><div style="height:64px;"></div>
             <div style="font-weight:700; text-decoration:underline;">${escapeHtml(s.PRINCIPAL_NAME || '-')}</div>
             <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
@@ -8708,29 +8581,59 @@
       const clsId = document.getElementById('printAttClassSelect') ? document.getElementById('printAttClassSelect').value : '';
       const ex = (STATE.master.exams || []).find(e => e.ExamID === exId) || {};
       const stus = (STATE.master.students || []).filter(s => !clsId || String(s.ClassID) === String(clsId));
+      if (stus.length === 0) { showToast('Tidak ada data siswa pada filter kelas tersebut.', 'warning'); return; }
       const pNumMap = getStudentParticipantNumberMap();
+      const s = STATE.settings || {};
+      const includePrincipal = document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true;
+      const dateDisp = ex.ExamDate ? (typeof formatIndoDayDate === 'function' ? formatIndoDayDate(ex.ExamDate) : ex.ExamDate) : new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const cityStr = (typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : (s.SCHOOL_CITY || '')).trim();
+      const cityDateLine = (cityStr ? (escapeHtml(cityStr) + ', ') : '') + escapeHtml(dateDisp);
+      const signBlockHtml = `
+        <div style="display:flex; justify-content:${includePrincipal ? 'space-between' : 'flex-end'}; align-items:flex-start; margin-top:32px; font-size:12.5px; page-break-inside:avoid;">
+          ${includePrincipal ? `
+          <div style="text-align:center; min-width:220px;">
+            <div>Mengetahui,</div>
+            <div>Kepala Sekolah,</div>
+            <div style="height:64px;"></div>
+            <div style="font-weight:700; text-decoration:underline;">${escapeHtml(s.PRINCIPAL_NAME || '-')}</div>
+            <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
+          </div>` : ''}
+          <div style="text-align:center; min-width:220px;">
+            <div>${cityDateLine}</div>
+            <div>Pengawas Ruang,</div>
+            <div style="height:64px;"></div>
+            <div>( ...................................... )</div>
+            <div>NIP. ..................................</div>
+          </div>
+        </div>`;
       const htmlOut = `
         <div style="background:#fff; color:#000; padding:20px;">
           ${typeof renderDocumentLetterheadHtml === 'function' ? renderDocumentLetterheadHtml() : ''}
           <h3 style="text-align:center; margin:14px 0 4px;">DAFTAR HADIR PESERTA UJIAN</h3>
-          <div style="text-align:center; font-size:12.5px; margin-bottom:14px;">Ujian: <strong>${escapeHtml(ex.ExamTitle || '-')}</strong> | Mapel: ${escapeHtml(ex.SubjectName || '-')} | Tanggal: ${escapeHtml(ex.ExamDate || '-')}</div>
+          <div style="text-align:center; font-size:12.5px; margin-bottom:14px;">Ujian: <strong>${escapeHtml(ex.ExamTitle || '-')}</strong> | Mapel: ${escapeHtml(ex.SubjectName || '-')} | Hari/Tanggal: ${escapeHtml(dateDisp)}</div>
           <table style="width:100%; border-collapse:collapse; font-size:12px;">
-            <thead><tr style="background:#f1f5f9;">
-              <th style="border:1px solid #000; padding:6px; width:36px;">No</th>
-              <th style="border:1px solid #000; padding:6px; width:130px;">No. Peserta</th>
-              <th style="border:1px solid #000; padding:6px;">Nama Lengkap</th>
-              <th style="border:1px solid #000; padding:6px; width:80px;">Kelas</th>
-              <th style="border:1px solid #000; padding:6px; width:150px;">Tanda Tangan</th>
-            </tr></thead>
-            <tbody>${stus.map((st, i) => `
-              <tr>
-                <td style="border:1px solid #000; padding:6px; text-align:center;">${i + 1}</td>
-                <td style="border:1px solid #000; padding:6px; text-align:center;">${escapeHtml(pNumMap[st.StudentID] || st.NIS)}</td>
-                <td style="border:1px solid #000; padding:6px;">${escapeHtml(st.FullName)}</td>
-                <td style="border:1px solid #000; padding:6px; text-align:center;">${escapeHtml(st.ClassName)}</td>
-                <td style="border:1px solid #000; padding:6px;">${i + 1}. ................</td>
-              </tr>`).join('')}</tbody>
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #000; padding:6px; width:36px;">No</th>
+                <th style="border:1px solid #000; padding:6px; width:130px;">No. Peserta</th>
+                <th style="border:1px solid #000; padding:6px;">Nama Lengkap</th>
+                <th style="border:1px solid #000; padding:6px; width:80px;">Kelas</th>
+                <th style="border:1px solid #000; padding:6px; width:150px;">Tanda Tangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${stus.map((st, i) => `
+                <tr>
+                  <td style="border:1px solid #000; padding:6px; text-align:center;">${i + 1}</td>
+                  <td style="border:1px solid #000; padding:6px; text-align:center;">${escapeHtml(pNumMap[st.StudentID] || st.NIS)}</td>
+                  <td style="border:1px solid #000; padding:6px;">${escapeHtml(st.FullName)}</td>
+                  <td style="border:1px solid #000; padding:6px; text-align:center;">${escapeHtml(st.ClassName)}</td>
+                  <td style="border:1px solid #000; padding:6px;">${i + 1}. ................</td>
+                </tr>
+              `).join('')}
+            </tbody>
           </table>
+          ${signBlockHtml}
         </div>`;
       showPrintPreviewArea(htmlOut);
     }
@@ -8752,9 +8655,9 @@
             <tr><td>Jumlah Peserta Hadir</td><td>: ......... orang (Tidak Hadir: ......... orang)</td></tr>
           </table>
           <p>Catatan selama pelaksanaan ujian: ................................................................................................</p>
-          <div style="display:flex; justify-content:space-between; margin-top:40px; text-align:center;">
-            <div style="min-width:200px;">Pengawas Ruang,<div style="height:64px;"></div>( ...................................... )</div>
-            <div style="min-width:200px;">Kepala Sekolah,<div style="height:64px;"></div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong><br>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
+          <div style="display:flex; justify-content:${(document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true) ? 'space-between' : 'flex-end'}; margin-top:40px; text-align:center; page-break-inside:avoid;">
+            ${(document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true) ? `<div style="min-width:200px;">Mengetahui,<br>Kepala Sekolah,<div style="height:64px;"></div><strong style="text-decoration:underline;">${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong><br>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>` : ''}
+            <div style="min-width:200px;">Pengawas Ruang,<div style="height:64px;"></div>( ...................................... )<br>NIP. ..................................</div>
           </div>
         </div>`;
       showPrintPreviewArea(htmlOut);

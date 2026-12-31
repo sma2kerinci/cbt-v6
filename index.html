@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CBT Pro v6.0 — — Sistem Ujian Berbasis Komputer</title>
+<!-- PWA: Install Aplikasi & Pintasan Browser -->
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CBT Pro">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <!-- Google Fonts & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -871,7 +880,63 @@
     .password-eye-btn { position: absolute; right: 10px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; font-size: 15px; }
     .password-eye-btn:hover { color: var(--primary); }
 
-    .v60-theme-bar { position: fixed; bottom: 16px; right: 16px; z-index: 950; display: flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); padding: 6px 10px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    /* ================= GANTI .v60-theme-bar YANG LAMA DENGAN INI ================= */
+	.v60-theme-bar {
+		  position: fixed;
+		  bottom: 16px;
+		  right: 16px;
+		  z-index: 950;
+		  display: flex;
+		  align-items: center;
+		  gap: 6px;
+		  background: var(--bg-card);
+		  border: 1px solid var(--border);
+		  padding: 6px;
+		  border-radius: 999px;
+		  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+		}
+
+	.v60-theme-options {
+		  max-width: 0;
+		  opacity: 0;
+		  overflow: hidden;
+		  pointer-events: none;
+		  transition: max-width 0.35s ease, opacity 0.25s ease;
+		}
+	
+	.v60-theme-options-inner {
+		  display: flex;
+		  align-items: center;
+		  gap: 6px;
+		  padding: 0 6px;
+		}
+	
+	.v60-theme-bar.open .v60-theme-options {
+		  max-width: 260px;
+		  opacity: 1;
+		  pointer-events: auto;
+		}
+	
+	.v60-toggle-btn {
+		  border: none;
+		  background: var(--primary);
+		  color: #ffffff;
+		  width: 30px;
+		  height: 30px;
+		  border-radius: 50%;
+		  cursor: pointer;
+		  display: inline-flex;
+		  align-items: center;
+		  justify-content: center;
+		  font-size: 14px;
+		  flex-shrink: 0;
+		  transition: transform 0.2s ease, background 0.2s ease;
+		}
+	
+	.v60-toggle-btn:hover {
+		  transform: scale(1.08);
+		  background: var(--primary-dark);
+		}
     .v60-theme-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); transition: transform 0.15s; }
     .v60-theme-dot:hover { transform: scale(1.18); }
     .v60-theme-dot.active { box-shadow: 0 0 0 2px var(--text-main); transform: scale(1.15); }
@@ -1042,7 +1107,7 @@
           </svg>
           <div style="font-size:22px; font-weight:800; letter-spacing:0.3px;">CBT Pro v6.0</div>
           <div style="font-size:13px; opacity:0.9; margin-top:6px; max-width:300px; margin-inline:auto; line-height:1.5;">
-            Platform Asesmen Berbasis Komputer Modern, Aman, &amp; Terintegrasi untuk SD, SMP, SMA, dan SMK.
+            Platform Asesmen Berbasis Komputer Modern, Aman, &amp; Terintegrasi.
           </div>
         </div>
       </div>
@@ -1072,6 +1137,9 @@
           <button type="button" class="btn btn-outline btn-block" style="padding:10px; font-size:14px; margin-top:8px;" onclick="openQrLoginModal()">
             <i class="fa-solid fa-qrcode"></i> Login dengan QR Code Kartu Siswa
           </button>
+	  	  <button type="button" id="btnInstallPwa" class="btn btn-outline btn-block hidden" style="padding:10px; font-size:14px; margin-top:8px;">
+  	    	<i class="fa-solid fa-download"></i> Install Aplikasi / Buat Pintasan
+	  	  </button>
         </form>
         <div class="hidden" style="margin-top:12px; text-align:center;">
           <button type="button" class="btn btn-outline btn-sm" style="border:none; color:var(--primary); font-size:12.5px;" onclick="openForgotAdminPasswordModal()">
@@ -2612,8 +2680,8 @@
     }
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI SEBELUM UPLOAD KE GITHUB) ================= */
-   const SUPABASE_CONFIG = {
-      url: 'https://ytdzwglfousopmqnjfro.supabase.co',      // Ganti dengan Project URL Supabase Anda
+    const SUPABASE_CONFIG = {
+      url: ' 'https://ytdzwglfousopmqnjfro.supabase.co',      // Ganti dengan Project URL Supabase Anda
       anonKey: 'sb_publishable_q4zK9EIG0mQTrih50zXzlw_tHsnTHe4',       // Ganti dengan anon public key Supabase Anda
       bucket: 'cbt-assets'
     };
@@ -9230,16 +9298,185 @@
     }
 
   </script>
-  <div class="v60-theme-bar no-print" title="Ubah Mode Gelap/Terang & Warna Tema">
-    <button type="button" class="v60-dark-btn" onclick="toggleDarkMode()" title="Mode Gelap / Terang">
-      <i id="v60DarkIcon" class="fa-solid fa-moon"></i>
-    </button>
-    <span class="v60-theme-dot" data-theme="blue" style="background:#2563eb;" onclick="setThemeColor('blue')" title="Tema Biru"></span>
-    <span class="v60-theme-dot" data-theme="emerald" style="background:#059669;" onclick="setThemeColor('emerald')" title="Tema Hijau Emerald"></span>
-    <span class="v60-theme-dot" data-theme="purple" style="background:#7c3aed;" onclick="setThemeColor('purple')" title="Tema Ungu"></span>
-    <span class="v60-theme-dot" data-theme="rose" style="background:#e11d48;" onclick="setThemeColor('rose')" title="Tema Merah Rose"></span>
-    <span class="v60-theme-dot" data-theme="amber" style="background:#d97706;" onclick="setThemeColor('amber')" title="Tema Oranye Amber"></span>
-    <span class="v60-theme-dot" data-theme="teal" style="background:#0d9488;" onclick="setThemeColor('teal')" title="Tema Teal"></span>
+  <div id="v60ThemeBar" class="v60-theme-bar no-print" title="Ubah Mode Gelap/Terang & Warna Tema">
+  <div id="v60ThemeOptions" class="v60-theme-options">
+    <div class="v60-theme-options-inner">
+      <button type="button" class="v60-dark-btn" onclick="toggleDarkMode()" title="Mode Gelap / Terang">
+        <i id="v60DarkIcon" class="fa-solid fa-moon"></i>
+      </button>
+      <span class="v60-theme-dot" data-theme="blue" style="background:#2563eb;" onclick="setThemeColor('blue')" title="Tema Biru"></span>
+      <span class="v60-theme-dot" data-theme="emerald" style="background:#059669;" onclick="setThemeColor('emerald')" title="Tema Hijau Emerald"></span>
+      <span class="v60-theme-dot" data-theme="purple" style="background:#7c3aed;" onclick="setThemeColor('purple')" title="Tema Ungu"></span>
+      <span class="v60-theme-dot" data-theme="rose" style="background:#e11d48;" onclick="setThemeColor('rose')" title="Tema Merah Rose"></span>
+      <span class="v60-theme-dot" data-theme="amber" style="background:#d97706;" onclick="setThemeColor('amber')" title="Tema Oranye Amber"></span>
+      <span class="v60-theme-dot" data-theme="teal" style="background:#0d9488;" onclick="setThemeColor('teal')" title="Tema Teal"></span>
+    </div>
   </div>
+
+  <button type="button" class="v60-toggle-btn" onclick="toggleThemeBar()" aria-expanded="false" aria-controls="v60ThemeOptions" title="Buka / Tutup Pilihan Tema">
+    <i id="v60ToggleIcon" class="fa-solid fa-palette"></i>
+  </button>
+</div>
+<script>
+  // 1. Registrasi Service Worker
+  if (
+    'serviceWorker' in navigator &&
+    (location.protocol === 'https:' ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1')
+  ) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js')
+        .then(() => console.log('CBT Pro PWA aktif'))
+        .catch((err) => console.warn('Service Worker gagal:', err));
+    });
+  }
+
+  // 2. Tombol Install Pintar (Android/Desktop + Petunjuk iPhone/iPad)
+  (function () {
+    let deferredInstallPrompt = null;
+    const btnInstallPwa = document.getElementById('btnInstallPwa');
+    if (!btnInstallPwa) return;
+
+    const ua = navigator.userAgent || '';
+    const isStandalone =
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+
+    // Jika aplikasi sudah dibuka dari pintasan layar utama / desktop, sembunyikan tombol
+    if (isStandalone) {
+      btnInstallPwa.classList.add('hidden');
+      return;
+    }
+
+    // Deteksi iPhone, iPod, dan iPad (termasuk iPadOS 13+ yang terbaca sebagai MacIntel)
+    const isIos =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isIosChrome = isIos && /CriOS/i.test(ua);
+    const isIosOtherBrowser = isIos && /FxiOS|EdgiOS|OPiOS/i.test(ua);
+    const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram|Line|MicroMessenger|wv/i.test(ua);
+
+    function showIosInstallModal() {
+      const sharePosition = isIosChrome
+        ? 'di pojok kanan atas bilah alamat <strong>Chrome</strong>'
+        : 'di bagian tengah bawah layar <strong>Safari</strong> (atau di bagian atas pada iPad)';
+
+      const warningNote = isInAppBrowser
+        ? `<div style="margin-bottom:12px; padding:10px 12px; border-radius:8px; background:var(--warning-light); border-left:4px solid var(--warning); color:var(--text-main); font-size:12.5px;">
+             <i class="fa-solid fa-triangle-exclamation" style="color:var(--warning);"></i>
+             Tautan terlihat dibuka dari dalam aplikasi lain. Ketuk ikon kompas / menu terlebih dahulu lalu pilih <strong>Buka di Safari</strong>.
+           </div>`
+        : (isIosOtherBrowser
+            ? `<div style="margin-bottom:12px; padding:10px 12px; border-radius:8px; background:var(--warning-light); border-left:4px solid var(--warning); color:var(--text-main); font-size:12.5px;">
+                 <i class="fa-solid fa-circle-info" style="color:var(--warning);"></i>
+                 Untuk pemasangan pintasan yang paling stabil di iPhone/iPad, disarankan membuka tautan ini melalui <strong>Safari</strong>.
+               </div>`
+            : '');
+
+      const bodyHtml = `
+        <div style="font-size:13.5px; line-height:1.65;">
+          ${warningNote}
+          <p style="margin-bottom:12px;">
+            Ikuti 3 langkah berikut untuk memasang pintasan <strong>CBT Pro</strong> di layar utama iPhone / iPad Anda:
+          </p>
+          <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px;">
+            <li>
+              Ketuk ikon <strong>Bagikan (Share)</strong>
+              <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:6px; background:var(--primary-light); color:var(--primary); margin:0 3px;">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+              </span>
+              ${sharePosition}.
+            </li>
+            <li>
+              Gulir menu ke bawah, lalu pilih <strong>Tambah ke Layar Utama</strong> (<em>Add to Home Screen</em>)
+              <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:6px; background:var(--primary-light); color:var(--primary); margin:0 3px;">
+                <i class="fa-solid fa-square-plus"></i>
+              </span>.
+            </li>
+            <li>
+              Ketuk <strong>Tambah (Add)</strong> di pojok kanan atas. Pintasan <strong>CBT Pro</strong> akan langsung muncul di layar utama.
+            </li>
+          </ol>
+          <div style="margin-top:14px; padding:10px 12px; border-radius:8px; background:var(--primary-light); border-left:4px solid var(--primary); color:var(--text-main); font-size:12.5px;">
+            <i class="fa-solid fa-circle-info" style="color:var(--primary);"></i>
+            Jika opsi <strong>Tambah ke Layar Utama</strong> tidak terlihat, pastikan link dibuka langsung di aplikasi <strong>Safari</strong>.
+          </div>
+        </div>
+      `;
+
+      const footerHtml = `
+        <button type="button" class="btn btn-primary" onclick="closeUniversalModal()">
+          <i class="fa-solid fa-check"></i> Mengerti
+        </button>
+      `;
+
+      if (typeof openUniversalModal === 'function') {
+        openUniversalModal(
+          '<i class="fa-brands fa-apple"></i> Cara Install di iPhone / iPad',
+          bodyHtml,
+          footerHtml
+        );
+      } else {
+        alert('Ketuk ikon Bagikan (Share), pilih "Tambah ke Layar Utama" (Add to Home Screen), lalu ketuk "Tambah".');
+      }
+    }
+
+    // Perangkat iPhone / iPad: tampilkan tombol khusus petunjuk
+    if (isIos) {
+      btnInstallPwa.innerHTML = '<i class="fa-brands fa-apple"></i> Pasang di Layar Utama (iPhone/iPad)';
+      btnInstallPwa.classList.remove('hidden');
+      btnInstallPwa.addEventListener('click', showIosInstallModal);
+      return;
+    }
+
+    // Perangkat Android / Desktop (Chrome, Edge, dll.): gunakan prompt install bawaan browser
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      btnInstallPwa.innerHTML = '<i class="fa-solid fa-download"></i> Install Aplikasi / Buat Pintasan';
+      btnInstallPwa.classList.remove('hidden');
+    });
+
+    btnInstallPwa.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      btnInstallPwa.classList.add('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      btnInstallPwa.classList.add('hidden');
+      if (typeof showToast === 'function') {
+        showToast('Aplikasi CBT Pro berhasil di-install!', 'success');
+      }
+    });
+  })();
+	/* ================= BUKA / TUTUP BAR TEMA ================= */
+function toggleThemeBar() {
+  const bar = document.getElementById('v60ThemeBar');
+  const icon = document.getElementById('v60ToggleIcon');
+  const btn = bar ? bar.querySelector('.v60-toggle-btn') : null;
+  if (!bar) return;
+
+  const isOpen = bar.classList.toggle('open');
+  if (icon) icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-palette';
+  if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+}
+
+document.addEventListener('click', (e) => {
+  const bar = document.getElementById('v60ThemeBar');
+  const icon = document.getElementById('v60ToggleIcon');
+  const btn = bar ? bar.querySelector('.v60-toggle-btn') : null;
+  if (bar && bar.classList.contains('open') && !bar.contains(e.target)) {
+    bar.classList.remove('open');
+    if (icon) icon.className = 'fa-solid fa-palette';
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+</script>
 </body>
 </html>
